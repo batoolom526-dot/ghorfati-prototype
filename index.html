@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghorfati prototype</title>
+<meta name="claude:search" content="A clickable prototype of Ghorfati, a chamber of commerce member app and staff dashboard in blue and white. The phone shows login with a chamber choice, home with reminders, renewal with phone verification and five payment methods, certificate requests with tracking, an events calendar, an inbox, a youth ideas portal and a yearly value statement, in English or Arabic. The web dashboard has tabs for applications, payments, an early-warning list, messages and youth ideas, and actions there update the phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#0c1420);--ink:light-dark(#0f1d2e,#e9eff7);--soft:light-dark(#566579,#a3b1c2);--card:light-dark(#fff,#142033);--line:light-dark(#dbe4f0,#243349);--b:#0b4ea2;--b2:#083b7c;--lb:light-dark(#e3edfa,#1b2c45);--red:#c4372b;--amber:#b7791f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5aa0ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--b);color:#fff;padding:22px 20px 26px}
+header .w{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header h1{margin:0;font-size:clamp(30px,4.4vw,48px);line-height:1.05}
+header p{margin:6px 0 0;opacity:.9;max-width:66ch}
+.tag{font-size:13px;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:8px}
+</style>
+<header><div class="w"><div><h1>Ghorfati · غرفتي</h1><p>Clickable prototype of the member app and the staff dashboard. Actions on the dashboard (approve, ask for a document, send a message, reply to an idea) show up on the member's phone.</p></div><span class="tag">Prototype · sample data, not real members</span></div></header>
+
+<style>
+main{max-width:1280px;margin:auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}}
+.lab{font-size:14px;color:var(--soft);margin:0 0 8px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.lang{min-height:36px;padding:0 12px;background:var(--card);color:var(--b);border:2px solid var(--b);font-weight:700;font-size:14px}
+.phone{background:#0a0f17;border-radius:44px;padding:12px;box-shadow:0 20px 50px rgba(8,30,70,.28);max-width:380px;margin:auto}
+.scr{background:var(--card);border-radius:34px;height:740px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.bar{height:30px;display:flex;justify-content:space-between;padding:8px 22px 0;font-size:12px;color:var(--soft)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 18px 12px}
+.top b{font-size:18px;flex:1}.back{background:none;min-height:36px;padding:0 8px;color:var(--b);font-weight:700}
+.bell{background:var(--lb);color:var(--b);min-height:40px;min-width:40px;border-radius:50%;position:relative;font-weight:700}
+.bell i{position:absolute;top:-2px;inset-inline-end:-2px;background:var(--red);color:#fff;font-style:normal;font-size:11px;border-radius:99px;padding:1px 6px}
+.body{flex:1;overflow:auto;padding:4px 18px 18px}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.nav button{background:none;font-size:12px;color:var(--soft);border-radius:0;padding:8px 0}
+.nav button.on{color:var(--b);font-weight:700}
+.btn{background:var(--b);color:#fff;width:100%;font-weight:700;padding:0 16px}.btn:hover{background:var(--b2)}
+.ghost{background:transparent;color:var(--b);border:2px solid var(--b);width:100%;font-weight:700}
+.hero{background:var(--b);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.hero small{opacity:.88}.hero h3{margin:2px 0 10px;font-size:22px}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#fff;color:var(--b);font-weight:700}
+.widget{display:flex;gap:10px;align-items:center;background:var(--lb);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.widget b{display:block}.widget .n{background:var(--b);color:#fff;border-radius:10px;min-width:46px;text-align:center;padding:4px 6px;font-weight:700;line-height:1.1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:start;color:var(--ink);min-height:80px}
+.tile b{display:block;font-size:15px}.tile span{font-size:13px;color:var(--soft)}
+.note{background:var(--bg);border-inline-start:4px solid var(--b);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.warn{border-inline-start-color:var(--amber)}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:7px 0;background:var(--bg);width:100%;color:var(--ink);text-align:start}
+.opt.on{border:2px solid var(--b)}.opt small{display:block;color:var(--soft);font-size:12px}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--soft);flex:none}.opt.on .dot{border:6px solid var(--b)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tl{list-style:none;padding:0;margin:12px 0}.tl li{position:relative;padding:0 0 16px 30px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:6px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl li::after{content:"";position:absolute;left:11px;top:19px;bottom:0;width:2px;background:var(--line)}.tl li:last-child::after{display:none}
+.tl li.done::before{background:var(--b)}.tl li.now::before{background:#5aa0ff;box-shadow:0 0 0 4px rgba(90,160,255,.3)}.tl li.need::before{background:var(--amber)}
+.tl small{display:block;color:var(--soft);font-size:13px}
+.big{font-size:34px;font-weight:700;line-height:1.1}
+.qr{display:block;margin:10px auto;width:130px;height:130px}
+.msg{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.msg small{color:var(--soft);font-size:12px;display:block}.msg.unread{border:2px solid var(--b)}
+.ev{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;width:100%;background:none;color:var(--ink);text-align:start;border-radius:0}
+.ev .d{background:var(--lb);color:var(--b);border-radius:12px;min-width:52px;text-align:center;font-weight:700;line-height:1.1;padding:6px}
+.ev .d small{display:block;font-size:11px}
+.toast{position:absolute;left:14px;right:14px;bottom:74px;background:#0f1d2e;color:#fff;padding:12px 14px;border-radius:14px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}
+[dir=rtl] .tl li{padding:0 30px 16px 0}[dir=rtl] .tl li::before{left:auto;right:6px}[dir=rtl] .tl li::after{left:auto;right:11px}
+</style>
+<main>
+<section><div class="lab"><span>Member app (mobile)</span><button class="lang" id="lang">العربية</button></div>
+<div class="phone"><div class="scr" id="scr"><div class="bar"><span>9:41</span><span>Jawwal 4G ▮▮▮</span></div><div id="view" style="flex:1;display:flex;flex-direction:column;min-height:0"></div><div class="toast" id="toast"></div></div></div>
+</section>
+
+<style>
+.dash{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.dtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--b);color:#fff}
+.dtop b{font-size:18px}.dtop span{font-size:14px;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line)}
+.kpi{background:var(--card);padding:14px 18px}.kpi small{color:var(--soft);font-size:13px;display:block}
+.kpi .big{font-size:30px}.kpi em{font-style:normal;font-size:13px;color:var(--b);font-weight:700}
+.meter{height:6px;background:var(--line);border-radius:9px;margin-top:8px}.meter i{display:block;height:100%;background:var(--b);border-radius:9px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 12px 0;border-top:1px solid var(--line)}
+.tabs button{background:none;color:var(--soft);font-weight:700;padding:0 14px;border-radius:10px 10px 0 0;white-space:nowrap;flex:none}
+.tabs button.on{background:var(--lb);color:var(--b)}
+.pane{padding:16px 18px;background:var(--card)}
+.pane h2{font-size:18px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-size:13px;color:var(--soft);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}td:first-child{white-space:nowrap}
+.st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.st.new{background:#dbe8fb;color:#0b3d80}.st.ok{background:#d3efe1;color:#0b5a39}.st.msg{background:#eee4fb;color:#4b2a7a}.st.need{background:#fbe8c8;color:#6b4300}.st.no{background:#f8d7d3;color:#7a1d14}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.sm{min-height:36px;padding:0 12px;font-size:14px;font-weight:700;background:var(--b);color:#fff;border-radius:10px}
+.sm.alt{background:transparent;color:var(--b);border:2px solid var(--b)}.sm.red{background:transparent;color:var(--red);border:2px solid var(--red)}
+.risk{display:inline-block;width:56px;height:8px;background:var(--line);border-radius:9px;vertical-align:middle;margin-inline-end:6px}.risk i{display:block;height:100%;border-radius:9px;background:var(--red)}
+.dnote{font-size:13px;color:var(--soft);margin:10px 0 0}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.form .full{grid-column:1/-1}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style>
+<section><div class="lab"><span>Staff dashboard (web)</span><span id="who">Signed in: Certificates officer</span></div>
+<div class="dash">
+<div class="dtop"><b>Bethlehem Chamber · Today</b><span>One platform for 13 chambers · each sees only its own data</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="tabs" id="tabs"></div>
+<div class="pane" id="pane"></div>
+</div>
+</section>
+</main>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const S={screen:'login',pay:'jawwal',renewed:false,verified:false,otpSent:false,req:'review',lang:'en',inbox:[
+ {f:'Bethlehem Chamber',t:'Your membership ends on 31 Dec. Renew before 30 Nov for the early-payment discount.',d:'1 Nov · official WhatsApp',u:false},
+ {f:'Bethlehem Chamber',t:'Amman trade fair, 3 March: 6 places left for Bethlehem members.',d:'28 Oct · app',u:false}],
+ ideas:[{t:'Evening opening once a week for small shops',r:'',by:''}],tab:'apps'};
+const T={ar:{'Log in':'دخول','Mobile number':'رقم الجوال','Code sent by SMS':'الرمز المرسل برسالة','Your chamber':'غرفتك','Home':'الرئيسية','Requests':'طلباتي','Events':'الفعاليات','Inbox':'الرسائل','More':'المزيد','Renew now':'جدّد الآن','New certificate':'شهادة جديدة','Track request':'تتبع الطلب','What we did for you':'ماذا قدمنا لك','Youth ideas':'أفكار الشباب','My details':'بياناتي','Hello, Al-Nour Trading':'أهلاً، النور للتجارة','Renewal due in':'التجديد بعد','days':'يوم','Membership · Grade 3':'العضوية · الدرجة الثالثة','Expires 31 Dec 2027':'تنتهي في 31 كانون الأول 2027','Renewed until 31 Dec 2028':'مجددة حتى 31 كانون الأول 2028','Early renewal is open':'التجديد المبكر متاح','Paid · thank you':'مدفوعة · شكراً','My Chamber, wherever I am':'غرفتي، أينما كنت','Reminders 30, 14 and 3 days before. SMS if the app is not opened.':'تذكير قبل 30 و14 و3 أيام، وبرسالة نصية إن لم يُفتح التطبيق.'}};
+const t=s=>S.lang==='ar'&&T.ar[s]?T.ar[s]:s;
+const view=document.getElementById('view'),toastEl=document.getElementById('toast'),scr=document.getElementById('scr');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>toastEl.classList.remove('show'),2800)};
+const go=s=>{S.screen=s;render()};
+const unread=()=>S.inbox.filter(m=>!m.u).length;
+const top=(ti,b)=>`<div class="top">${b?`<button class="back" data-go="${b}">${S.lang==='ar'?'›':'‹'} ${S.lang==='ar'?'رجوع':'Back'}</button>`:''}<b>${t(ti)}</b>${S.screen!=='login'?`<button class="bell" data-go="inbox" aria-label="Inbox">✉${unread()?`<i>${unread()}</i>`:''}</button>`:''}</div>`;
+const nav=a=>`<div class="nav">${[['home','Home'],['track','Requests'],['events','Events'],['inbox','Inbox'],['more','More']].map(([k,l])=>`<button data-go="${k}" class="${a===k?'on':''}">${t(l)}</button>`).join('')}</div>`;
+const PAY=[['card','Bank card','Visa / Mastercard through a local bank'],['jawwal','Jawwal Pay','e-wallet; top up with cash at any agent'],['palpay','PalPay','e-wallet; top up at PalPay agents'],['transfer','Bank transfer','use the reference number on the receipt'],['cash','Cash at the counter','the cashier records it; your form is already filled in']];
+const qr=()=>{let r='',seed=7;for(let y=0;y<21;y++)for(let x=0;x<21;x++){seed=(seed*9301+49297)%233280;const inF=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7;let on;if(inF(0,0)||inF(14,0)||inF(0,14)){const ax=x<7?0:14,ay=y<7?0:14,dx=x-ax,dy=y-ay;on=dx===0||dy===0||dx===6||dy===6||(dx>1&&dx<5&&dy>1&&dy<5)}else on=seed/233280>.52;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg class="qr" viewBox="-1 -1 23 23" role="img" aria-label="QR code to verify the document"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><g fill="#0f1d2e">${r}</g></svg>`};
+const STEPS={review:1,need:1,approved:3,rejected:1};
+const steps=()=>{const st=['Submitted · reference A-1042','Under review','Stamp from outside body (messenger)','Approved · ready to download'];const at=STEPS[S.req];return `<ol class="tl">${st.map((s,i)=>{let c=i<at?'done':i===at?'now':'';let sub=['Sun 14 Nov, 10:02','Certificates officer is checking your documents','Messenger takes the paper and brings it back; no visit needed','Certificate with QR code, valid at customs'][i];if(S.req==='need'&&i===1){c='need';s='Additional information required';sub='Please upload the packing list (see your inbox)'}if(S.req==='rejected'&&i===1){c='need';s='Returned';sub='The invoice was not readable. Upload it again.'}return `<li class="${c}">${s}<small>${sub}</small></li>`}).join('')}</ol>`};
+const V={
+login:()=>`${top('Ghorfati · غرفتي')}<div class="body"><div class="hero"><small>${S.lang==='ar'?'غرفة تجارة وصناعة محافظة بيت لحم':'Bethlehem Chamber of Commerce & Industry'}</small><h3>${t('My Chamber, wherever I am')}</h3>${S.lang==='ar'?'جدّد، اطلب الشهادات وادفع دون زيارة المكتب.':'Renew, request certificates and pay without visiting the office.'}</div><label for="ch">${t('Your chamber')}</label><select id="ch"><option>Bethlehem</option><option>Hebron</option><option>Nablus</option><option>Ramallah & Al-Bireh</option><option>Jenin</option><option>Tulkarm</option><option>Qalqilya</option><option>Jericho</option><option>Salfit</option><option>Tubas</option><option>Jerusalem</option><option>North Hebron</option><option>South Hebron</option></select><label for="ph">${t('Mobile number')}</label><input id="ph" inputmode="tel" value="059 812 3456"><label for="otp">${t('Code sent by SMS')}</label><input id="otp" inputmode="numeric" value="482 913"><button class="btn" data-go="home" style="margin-top:14px">${t('Log in')}</button><p style="font-size:13px;color:var(--soft)">No password to remember. The same app serves all 13 West Bank chambers; each member sees only their own chamber.</p></div>`,
+home:()=>`${top('Hello, Al-Nour Trading')}<div class="body">${S.renewed?'':`<div class="widget"><div class="n">14<br><small style="font-size:10px">${t('days')}</small></div><div><b>${t('Renewal due in')} 14 ${t('days')}</b>${t('Reminders 30, 14 and 3 days before. SMS if the app is not opened.')}</div></div>`}<div class="hero"><small>${t('Membership · Grade 3')}</small><h3>${t(S.renewed?'Renewed until 31 Dec 2028':'Expires 31 Dec 2027')}</h3><span class="pill">${t(S.renewed?'Paid · thank you':'Early renewal is open')}</span></div>${S.renewed?'':`<button class="btn" data-go="renew">${t('Renew now')}</button>`}<div class="grid2"><button class="tile" data-go="cert"><b>${t('New certificate')}</b><span>Origin, price, signature</span></button><button class="tile" data-go="track"><b>${t('Track request')}</b><span>A-1042 · ${{review:'Under review',need:'Action needed',approved:'Ready',rejected:'Returned'}[S.req]}</span></button><button class="tile" data-go="value"><b>${t('What we did for you')}</b><span>Your 2027 statement</span></button><button class="tile" data-go="events"><b>${t('Events')}</b><span>3 this month</span></button></div></div>${nav('home')}`,
+renew:()=>`${top('Renew membership','home')}<div class="body">${S.verified?`<div class="note">✓ Phone 059 812 3456 confirmed for 2028.</div>`:`<div class="note warn"><b>Step 1: confirm your contact details.</b> We only send reminders to a verified number.</div><label for="rp">Mobile number</label><input id="rp" value="059 812 3456"><label for="re">Email</label><input id="re" value="info@alnour-trading.ps">${S.otpSent?`<label for="rc">Code sent to this number</label><input id="rc" value="739 204"><button class="btn" data-act="verify" style="margin-top:10px">Confirm</button>`:`<button class="ghost" data-act="otp" style="margin-top:10px">Send code</button>`}`}${S.verified?`<div class="row"><span>Grade 3 membership, 2028</span><b>270 ₪</b></div><div class="row"><span>Early-payment discount</span><b>− 20 ₪</b></div><div class="row"><span>Total</span><b>250 ₪</b></div><label>Step 2: how do you want to pay?</label>${PAY.map(([k,ti,d])=>`<button class="opt ${S.pay===k?'on':''}" data-pay="${k}"><span class="dot"></span><span><b>${ti}</b><small>${d}</small></span></button>`).join('')}<button class="btn" data-act="pay" style="margin-top:10px">${S.pay==='cash'?'Book a counter slot':'Pay 250 ₪'}</button>`:''}</div>`,
+paid:()=>`${top('Payment received','home')}<div class="body" style="text-align:center"><div class="big" style="color:var(--b)">✓</div><h3 style="margin:4px 0">Membership renewed</h3><p style="color:var(--soft);margin:0">Receipt R-2028-0315 · ${PAY.find(p=>p[0]===S.pay)[1]}</p>${qr()}<p style="font-size:14px">Anyone can scan the QR code to check the receipt on the Chamber's website. The staff dashboard already shows the payment.</p><button class="btn" data-go="home">Back to home</button></div>`,
+cert:()=>`${top('New certificate','home')}<div class="body"><label for="ct">Type</label><select id="ct"><option>Certificate of Origin</option><option>Price certificate</option><option>Signature authentication</option><option>Good-conduct letter for a tender</option></select><label for="dest">Destination country</label><input id="dest" value="Jordan"><label for="inv">Commercial invoice (PDF or photo)</label><input id="inv" type="file" accept=".pdf,image/*"><label for="pl">Packing list</label><input id="pl" type="file" accept=".pdf,image/*"><div class="note">This certificate also needs a stamp from an outside body. You don't need to go: the Chamber's messenger takes it and brings it back.</div><div class="row"><span>Fee</span><b>40 ₪</b></div><button class="btn" data-act="submit" style="margin-top:12px">Submit and pay</button></div>`,
+track:()=>`${top('My requests')}<div class="body"><b>Certificate of Origin · Jordan</b>${steps()}${S.req==='need'||S.req==='rejected'?`<label for="up">Upload the missing document</label><input id="up" type="file"><button class="btn" data-act="fix" style="margin-top:10px">Send to the Chamber</button>`:S.req==='approved'?qr()+'<button class="btn" data-act="dl">Download certificate</button>':'<p style="font-size:14px;color:var(--soft)">You will get a message on the Chamber\'s official WhatsApp account when anything changes.</p>'}<div class="row" style="margin-top:14px"><span>R-2028-0315 · Membership 2028</span><b>${S.renewed?'Paid':'Not yet'}</b></div></div>${nav('track')}`,
+events:()=>`${top('Events and courses')}<div class="body">${[['3','Mar','Amman trade fair','Amman · 6 places left for Bethlehem members'],['18','Nov','Exporting to the EU: workshop','Chamber hall, 10:00–13:00 · free for members'],['25','Nov','Membership renewal deadline (early discount)','Online in the app, or at the counter'],['2','Dec','Digital payments for small shops','Online · 1 hour']].map(([d,m,ti,s],i)=>`<button class="ev" data-ev="${i}"><span class="d">${d}<small>${m}</small></span><span><b>${ti}</b><br><small style="color:var(--soft)">${s}</small></span></button>`).join('')}<p style="font-size:13px;color:var(--soft)">Tap an event to add it to your phone's calendar and get a reminder.</p></div>${nav('events')}`,
+inbox:()=>{S.inbox.forEach(m=>m.seen=true);const h=`${top('Messages from the Chamber')}<div class="body">${S.inbox.map(m=>`<div class="msg ${m.u?'':'unread'}"><small>${esc(m.f)} · ${esc(m.d)}</small>${esc(m.t)}</div>`).join('')}<label for="rep">Reply to the Chamber</label><textarea id="rep" rows="2" placeholder="Write a message"></textarea><button class="btn" data-act="reply" style="margin-top:8px">Send</button><p style="font-size:13px;color:var(--soft)">One official channel: app messages, the Chamber's WhatsApp Business account and SMS. Never WhatsApp groups.</p></div>${nav('inbox')}`;S.inbox.forEach(m=>m.u=true);return h},
+more:()=>`${top('More')}<div class="body"><div class="grid2"><button class="tile" data-go="value"><b>${t('What we did for you')}</b><span>Your 2027 statement</span></button><button class="tile" data-go="ideas"><b>${t('Youth ideas')}</b><span>Economic Youth Council</span></button><button class="tile" data-go="profile"><b>${t('My details')}</b><span>Phone ${S.verified?'verified ✓':'not verified'}</span></button><button class="tile" data-go="login"><b>Log out</b><span>Switch chamber</span></button></div></div>${nav('more')}`,
+value:()=>`${top('Your Chamber in 2027','more')}<div class="body"><p style="margin-top:0">What the Chamber did for Al-Nour Trading this year:</p>${[['7','certificates issued, 5 without a visit'],['3','trade-fair invitations, 1 attended'],['11 h','of travel and waiting saved'],['2','training workshops for your staff']].map(([n,ti])=>`<div class="row" style="align-items:center"><span>${ti}</span><b class="big" style="font-size:24px">${n}</b></div>`).join('')}<div class="note">This statement answers the question members asked on the phone: "What did you bring to the table?" It arrives before every renewal.</div></div>${nav('more')}`,
+ideas:()=>`${top('Youth ideas portal','more')}<div class="body"><label for="idea">Your idea for the Chamber</label><textarea id="idea" rows="3" placeholder="For example: a short video for every service"></textarea><button class="btn" data-act="idea" style="margin-top:8px">Submit idea</button><p style="font-weight:700;margin:16px 0 4px">Ideas and replies</p>${S.ideas.map(i=>`<div class="msg"><b>${esc(i.t)}</b><small>${i.r?esc(i.by)+': '+esc(i.r):'Waiting for a reply from the Business Development Center'}</small></div>`).join('')}</div>${nav('more')}`,
+profile:()=>`${top('My details','more')}<div class="body"><div class="row"><span>Company</span><b>Al-Nour Trading</b></div><div class="row"><span>Chamber</span><b>Bethlehem</b></div><div class="row"><span>Mobile</span><b>059 812 3456 ${S.verified?'✓':''}</b></div><div class="row"><span>Reminders</span><b>App, WhatsApp, SMS</b></div><div class="row"><span>Language</span><b>English / العربية</b></div><button class="ghost" style="margin-top:14px" data-go="login">Log out</button></div>${nav('more')}`};
+const render=()=>{scr.dir=S.lang==='ar'?'rtl':'ltr';view.innerHTML=V[S.screen]()};
+view.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-pay],[data-act],[data-ev]');if(!b)return;e.preventDefault();
+ if(b.dataset.go)return go(b.dataset.go);
+ if(b.dataset.pay){S.pay=b.dataset.pay;return render()}
+ if(b.dataset.ev)return toast('Added to your calendar. You will get a reminder the day before.');
+ const a=b.dataset.act,val=id=>(document.getElementById(id)||{}).value||'';
+ if(a==='otp'){S.otpSent=true;toast('Code sent by SMS to 059 812 3456.');render()}
+ if(a==='verify'){S.verified=true;toast('Phone number verified.');render();dash()}
+ if(a==='pay'){if(S.pay==='cash'){toast('Counter slot booked: Tuesday 10:30. Your form is already filled in.');return}S.renewed=true;PAYS.unshift(['R-2028-0315','Al-Nour Trading','Membership 2028','250 ₪',PAY.find(p=>p[0]===S.pay)[1],'Paid']);go('paid');dash()}
+ if(a==='submit'){S.req='review';toast('Request A-1042 submitted and paid. Track it under "My requests".');go('track')}
+ if(a==='fix'){S.req='review';Q[0][4]='new';toast('Document sent. The officer has been notified.');render();dash()}
+ if(a==='dl')toast('Certificate downloaded (PDF with QR code).');
+ if(a==='reply'){const v=val('rep').trim();if(!v)return;MSGS.unshift(['Al-Nour Trading',v,'just now']);toast('Message sent to the Chamber.');render();dash()}
+ if(a==='idea'){const v=val('idea').trim();if(!v)return;S.ideas.unshift({t:v,r:'',by:''});IDEAS.unshift([v,'Al-Nour Trading (youth council)',0]);toast('Idea submitted. You will see the reply here.');render();dash()}});
+document.getElementById('lang').addEventListener('click',e=>{S.lang=S.lang==='en'?'ar':'en';e.target.textContent=S.lang==='en'?'العربية':'English';render()});
+
+/* dashboard */
+const Q=[['A-1042','Al-Nour Trading','Certificate of Origin','invoice.pdf, packing list','new'],['A-1043','Bethlehem Olive Wood Co.','Price certificate','invoice.jpg','new'],['A-1044','Star Street Pharmacy','Renewal (grade 2)','—','new'],['A-1045','Manger Square Tours','Signature authentication','letter.pdf','new']];
+const lbl={new:'New',ok:'Approved',need:'Info requested',no:'Returned'};
+const PAYS=[['R-2028-0311','Star Street Pharmacy','Membership 2028','390 ₪','Cash at counter','Paid'],['R-2028-0312','Bethlehem Olive Wood Co.','Price certificate','40 ₪','Bank card','Paid'],['R-2028-0313','Manger Square Tours','Signature','25 ₪','PalPay','Paid'],['R-2028-0314','Beit Jala Print House','Membership 2028','270 ₪','Bank transfer','Waiting for bank']];
+const R=[['Beit Sahour Stone','Grade 3','No service in 2027; phone not verified',82,''],['Al-Khader Bakery','Grade 4','Paid late last year; no reply to 2 SMS',71,''],['Doha Mobile Shop','Grade 3','Phone number bounced',64,'']];
+const MSGS=[['Beit Jala Print House','Is the transfer received? I paid on Sunday.','2 h ago']];
+const IDEAS=[['Evening opening once a week for small shops','Al-Nour Trading (youth council)',0]];
+const TABS=[['apps','Applications'],['pays','Payments'],['risk','Early warning'],['msgs','Messages'],['ideas','Youth ideas']];
+const tabs=document.getElementById('tabs'),pane=document.getElementById('pane'),kb=document.getElementById('kpis');
+const P={
+apps:()=>`<h2>Applications waiting</h2><table class="stack"><thead><tr><th>No.</th><th>Member</th><th>Service</th><th>Documents</th><th>Status</th><th>Action</th></tr></thead><tbody>${Q.map((r,i)=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="st ${r[4]}">${lbl[r[4]]}</span></td><td>${r[4]==='new'?`<div class="acts"><button class="sm" data-ap="${i}">Approve</button><button class="sm alt" data-need="${i}">Ask for document</button><button class="sm red" data-rej="${i}">Return</button></div>`:''}</td></tr>`).join('')}</tbody></table><p class="dnote">Try A-1042 (Al-Nour Trading): "Ask for document" puts a request in the member's inbox and tracking; "Approve" makes the certificate ready to download.</p>`,
+pays:()=>`<h2>Payments today</h2><table class="stack"><thead><tr><th>Receipt</th><th>Member</th><th>For</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody>${PAYS.map(r=>`<tr>${r.map((c,j)=>`<td>${j===5?`<span class="st ${c==='Paid'?'ok':'need'}">${esc(c)}</span>`:esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="dnote">Every payment is linked to one application, whatever the method: card, e-wallet, transfer or cash entered by the cashier.</p>`,
+risk:()=>`<h2>Members likely not to renew</h2><table class="stack"><thead><tr><th>Member</th><th>Grade</th><th>Why flagged</th><th>Risk</th><th>Contact attempt</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="risk"><i style="width:${r[3]}%"></i></span>${r[3]}%</td><td>${r[4]?`<span class="st ok">${esc(r[4])}</span>`:`<div class="acts"><select data-res="${i}" aria-label="Result of the contact" style="width:auto;padding:6px 8px;font-size:14px"><option>Called: will renew</option><option>No answer</option><option>Wrong number</option><option>Closed the business</option></select><button class="sm" data-log="${i}">Save</button><button class="sm alt" data-rem="${i}">WhatsApp reminder</button></div>`}</td></tr>`).join('')}</tbody></table><p class="dnote">Flagged from the member record: renewal due within 60 days and not paid, no service this year, or a phone number that could not be reached. Each contact attempt is saved with its result.</p>`,
+msgs:()=>`<h2>Send a message</h2><div class="form"><div><label for="to">To</label><select id="to"><option>Al-Nour Trading</option><option>All members with renewal not paid (412)</option><option>Grade 3 members</option><option>Exporters</option></select></div><div><label for="ch2">Channel</label><select id="ch2"><option>App + WhatsApp Business (SMS if not read)</option><option>SMS only</option></select></div><div class="full"><label for="tx">Message</label><textarea id="tx" rows="2">Reminder: renew before 30 Nov to keep the early-payment discount.</textarea></div></div><button class="sm" data-send="1" style="margin-top:10px">Send</button><h2 style="margin-top:18px">Messages from members</h2>${MSGS.map(m=>`<div class="row"><span><b>${esc(m[0])}</b>: ${esc(m[1])}</span><small style="color:var(--soft);white-space:nowrap">${esc(m[2])}</small></div>`).join('')}`,
+ideas:()=>`<h2>Youth ideas portal</h2>${IDEAS.map((r,i)=>`<div class="row" style="align-items:center"><span><b>${esc(r[0])}</b><br><small style="color:var(--soft)">${esc(r[1])}</small></span>${r[2]?'<span class="st ok">Replied</span>':`<button class="sm" data-idea="${i}">Reply</button>`}</div>`).join('')}<p class="dnote">Business Development Center staff reply to each idea and publish a short summary every three months.</p>`};
+const kp=()=>{const done=Q.filter(r=>r[4]!=='new').length;const K=[['Renewals done online',(S.renewed?32:31)+'%','target 25%',S.renewed?32:31],['Counter visitors today','6','target 6 or fewer',60],['Applications waiting',String(Q.length-done),'oldest: 1 day',(Q.length-done)*25],['Members at risk',String(R.filter(r=>!r[4]).length),'of 1,017 members',30],['Verified phone numbers',(S.verified?43:42)+'%','target 30%',S.verified?43:42]];kb.innerHTML=K.map(([ti,n,s,w])=>`<div class="kpi"><small>${ti}</small><div class="big">${n}</div><em>${s}</em><div class="meter"><i style="width:${Math.min(w,100)}%"></i></div></div>`).join('')};
+const dash=()=>{tabs.innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${l}${k==='msgs'&&MSGS.length>1?' •':''}</button>`).join('');pane.innerHTML=P[S.tab]();kp()};
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){S.tab=b.dataset.tab;dash()}});
+const ph=()=>{if(['track','home','inbox'].includes(S.screen))render()};
+pane.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ap){Q[+d.ap][4]='ok';if(+d.ap===0){S.req='approved';S.inbox.unshift({f:'Bethlehem Chamber',t:'Your Certificate of Origin A-1042 is ready. Download it in the app.',d:'just now · official WhatsApp',u:false});toast('A-1042 approved: the member was notified.')}ph();dash()}
+ if(d.need){Q[+d.need][4]='need';if(+d.need===0){S.req='need';S.inbox.unshift({f:'Certificates officer',t:'For A-1042, please upload the packing list. Your request stays in the queue.',d:'just now · app + WhatsApp',u:false});toast('New message: the Chamber asked for a document.')}ph();dash()}
+ if(d.rej){Q[+d.rej][4]='no';if(+d.rej===0){S.req='rejected';S.inbox.unshift({f:'Certificates officer',t:'A-1042 was returned: the invoice is not readable. Please upload it again.',d:'just now · app + WhatsApp',u:false})}ph();dash()}
+ if(d.log){const sel=pane.querySelector(`[data-res="${d.log}"]`);R[+d.log][4]=sel.value;dash()}
+ if(d.rem){R[+d.rem][4]='WhatsApp reminder sent';dash()}
+ if(d.send){const tx=document.getElementById('tx').value.trim();if(!tx)return;const to=document.getElementById('to').value;if(to==='Al-Nour Trading'||to.startsWith('All')||to.startsWith('Grade 3')){S.inbox.unshift({f:'Bethlehem Chamber',t:tx,d:'just now · official WhatsApp',u:false});toast('New message from the Chamber.');ph()}b.textContent='Sent ✓'}
+ if(d.idea){IDEAS[+d.idea][2]=1;const it=S.ideas.find(x=>x.t===IDEAS[+d.idea][0]);if(it&&!it.r){it.r='Good idea: we will try Thursday evenings during Wave 2.';it.by='Business Development Center'}if(S.screen==='ideas')render();dash()}});
+render();dash();
+}
+</script>
+</body>
+</html>
